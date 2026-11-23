@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cluedo Lógico - Misterio de Deducción</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1e1e24;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            margin: 0;
+        }
+        h1 { color: #e63946; margin-bottom: 5px; }
+        .intro { color: #a8dadc; margin-bottom: 25px; text-align: center; max-width: 600px; }
+        .container {
+            display: flex;
+            gap: 40px;
+            max-width: 900px;
+            width: 100%;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .panel {
+            background-color: #2a2d34;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            flex: 1;
+            min-width: 300px;
+        }
+        h2 { border-bottom: 2px solid #457b9d; padding-bottom: 5px; margin-top: 0; color: #f1faee; }
+        ul { padding-left: 20px; line-height: 1.6; color: #ddd; }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .room {
+            background-color: #3f444e;
+            border: 2px dashed #457b9d;
+            border-radius: 6px;
+            padding: 15px;
+            min-height: 100px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .room h3 { margin: 0 0 10px 0; font-size: 1rem; color: #a8dadc; }
+        .room-slots {
+            display: flex;
+            gap: 10px;
+            width: 100%;
+            justify-content: center;
+            min-height: 50px;
+        }
+        .suspect-pool {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+            background: #111;
+            padding: 15px;
+            border-radius: 6px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .suspect {
+            background-color: #e63946;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: grab;
+            font-weight: bold;
+            user-select: none;
+            transition: transform 0.2s;
+        }
+        .suspect:active { cursor: grabbing; }
+        .suspect.dragging { opacity: 0.5; }
+        .btn-submit {
+            background-color: #457b9d;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 25px;
+            width: 100%;
+            transition: background 0.3s;
+        }
+        .btn-submit:hover { background-color: #1d3557; }
+        .result {
+            margin-top: 20px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-align: center;
+        }
+        .correct { color: #4ad66d; }
+        .incorrect { color: #e63946; }
+    </style>
+</head>
+<body>
+
+    <h1>Detective Lógico: Misterio en la Mansión</h1>
+    <p class="intro">Ha ocurrido un crimen. Coloca a cada sospechoso en la habitación correcta utilizando las pistas lógicas. ¡El asesino está a solas con la víctima (Viraj)!</p>
+
+    <div class="container">
+        <!-- Panel de Pistas -->
+        <div class="panel">
+            <h2>Pistas del Caso</h2>
+            <ul>
+                <li><strong>Alexander</strong> estaba en la misma habitación donde había una caja de entregas.</li>
+                <li><strong>Bella</strong> estaba sentada cómodamente en una silla.</li>
+                <li><strong>Carol</strong> era la única persona que pisaba una alfombra.</li>
+                <li><strong>Dalia</strong> se encontraba descansando en el Dormitorio.</li>
+                <li>La víctima (<strong>Viraj</strong>) fue encontrada en una habitación que comparte espacio con el asesino.</li>
+            </ul>
+        </div>
+
+        <!-- Panel del Tablero (Habitaciones) -->
+        <div class="panel">
+            <h2>Mapa de la Casa</h2>
+            <div class="grid">
+                <div class="room" data-room="Jardin">
+                    <h3>Jardín (Tiene una caja)</h3>
+                    <div class="room-slots" data-room="Jardin"></div>
+                </div>
+                <div class="room" data-room="Cocina">
+                    <h3>Cocina (Tiene una alfombra)</h3>
+                    <div class="room-slots" data-room="Cocina"></div>
+                </div>
+                <div class="room" data-room="Comedor">
+                    <h3>Comedor (Tiene sillas)</h3>
+                    <div class="room-slots" data-room="Comedor"></div>
+                </div>
+                <div class="room" data-room="Dormitorio">
+                    <h3>Dormitorio</h3>
+                    <div class="room-slots" data-room="Dormitorio"></div>
+                </div>
+            </div>
+            
+            <button class="btn-submit" onclick="verificarSolucion()">Enviar Acusación</button>
+            <div id="result" class="result"></div>
+        </div>
+    </div>
+
+    <!-- Banco de Sospechosos -->
+    <div class="suspect-pool" id="pool">
+        <div class="suspect" draggable="true" id="Alexander">Alexander</div>
+        <div class="suspect" draggable="true" id="Bella">Bella</div>
+        <div class="suspect" draggable="true" id="Carol">Carol</div>
+        <div class="suspect" draggable="true" id="Dalia">Dalia</div>
+        <div class="suspect" draggable="true" id="Viraj">Viraj (Víctima)</div>
+    </div>
+
+    <script>
+        // Lógica de arrastrar y soltar (Drag and Drop)
+        const suspects = document.querySelectorAll('.suspect');
+        const slots = document.querySelectorAll('.room-slots, #pool');
+
+        suspects.forEach(suspect => {
+            suspect.addEventListener('dragstart', () => {
+                suspect.classList.add('dragging');
+            });
+            suspect.addEventListener('dragend', () => {
+                suspect.classList.remove('dragging');
+            });
+        });
+
+        slots.forEach(slot => {
+            slot.addEventListener('dragover', e => {
+                e.preventDefault();
+                const dragging = document.querySelector('.dragging');
+                slot.appendChild(dragging);
+            });
+        });
+
+        // Solución correcta del puzzle
+        // Alexander -> Jardin (caja)
+        // Carol -> Cocina (alfombra)
+        // Bella -> Comedor (silla)
+        // Dalia & Viraj -> Dormitorio (Dalia va al dormitorio, y Viraj muere ahí con el asesino, que resulta ser Dalia)
+        const solucionCorrecta = {
+            "Alexander": "Jardin",
+            "Carol": "Cocina",
+            "Bella": "Comedor",
+            "Dalia": "Dormitorio",
+            "Viraj": "Dormitorio"
+        };
+
+        function verificarSolucion() {
+            const resultadoDiv = document.getElementById('result');
+            let aciertos = 0;
+            const totalSospechosos = Object.keys(solucionCorrecta).length;
+
+            // Verificar dónde está cada sospechoso colocado
+            for (const [sospechoso, habitacionCorrecta] of Object.entries(solucionCorrecta)) {
+                const elemento = document.getElementById(sospechoso);
+                const contenedorPadre = elemento.parentElement;
+                
+                if (contenedorPadre && contenedorPadre.getAttribute('data-room') === habitacionCorrecta) {
+                    aciertos++;
+                }
+            }
+
+            if (aciertos === totalSospechosos) {
+                resultadoDiv.className = "result correct";
+                resultadoDiv.innerText = "¡Excelente trabajo, detective! Has resuelto el caso. Dalia es la asesina.";
+            } else {
+                resultadoDiv.className = "result incorrect";
+                resultadoDiv.innerText = `Incorrecto. Has colocado bien a ${aciertos} de ${totalSospechosos} personas. Revisa las pistas.`;
+            }
+        }
+    </script>
+</body>
+</html>

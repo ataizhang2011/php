@@ -1,0 +1,10 @@
+1- Crea un prompt para desarrollar un juego tipo murdoku. 
+-- Tendrá entre 6 y 9 personajes, incluida la victima.
+-- Las pistas para ubicarlos estarán en español. 
+-- Dibuja los muebles, plantas, etc. necesarios. 
+-- Dibuja también los personajes, aunque no hace falta mucho detalle.
+-- Los personajes se moverán por drag and drop.
+-- Al resolver el misterio aparecerá un mensaje de felicitación.
+
+La aplicación será en HTML, CSS y javascript nativo, en un fichero autocontenido.
+

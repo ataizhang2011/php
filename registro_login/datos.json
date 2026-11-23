@@ -1,0 +1,23 @@
+[
+    {
+        "nombre": "Peter",
+        "email": "peter@spiderman.com",
+        "password": "$2y$10$XXDje07ULomXgmW.IplX7.vxaM55Ycn4ZnNUHMps0kcK9.oaW93Wm",
+        "edad": "34",
+        "idioma": "en"
+    },
+    {
+        "nombre": "Peter",
+        "email": "peter1@spiderman.com",
+        "password": "$2y$10$By5KGTH6\/x1BEt9gQu8sjeCXvQjz7oCNZb4zD3.VP.sLygSMKv.Jm",
+        "edad": "34",
+        "idioma": "en"
+    },
+    {
+        "nombre": "Peter",
+        "email": "peter5@gmail.com",
+        "password": "$2y$10$UgjdA306OG0UfSf8iUa1Du6fbgVGn7att22stlGf0fZvV4qxQWWvC",
+        "edad": "33",
+        "idioma": "ca"
+    }
+]

@@ -1,0 +1,23 @@
+para subir la imagen a dockerhub
+
+--acceder a nuestra cuenta en dockerhub y crear un repositorio
+-- Identificarnos en el sistema:
+    docker login -u tu_nombre_usuario
+
+-- preparamos la imagen ,por ejemplo:
+    docker tag img-agencia-php:latest chaoaplicacion/agencia2026:v1
+   lo que viene despues de los dos putos es el tag y debes poner el de tu imagen
+
+
+--subimos la imagen
+   docker push chaoaplicacion/agencia2026:v1
+
+
+--   php -S localhost:5000
+--   docker build -t img-agencia-php
+--   docker run -d -p 8000:80 --name con-agencia-php img-agencia-php
+
+
+--   hub.docker.com
+--   render.com
+--   railway.com

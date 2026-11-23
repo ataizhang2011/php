@@ -1,0 +1,72 @@
+UF1846 EJERCICIOS DE EVALUACIÓN CONTÍNUA
+
+Utiliza la base de datos "World" para definir una API.
+
+1) 
+Crear el usuario 'world', con permisos de lectura, inserción, modificación y borrado de datos.
+Crear la conexión a la base de datos 'world' para ese usuario.
+
+
+La API debe ser capaz de responder a las siguientes peticiones:
+
+2)
+En la ruta /api/languages deben aparecer la lista de idiomas del mundo en orden alfabético y sin repeticiones
+
+
+2) 
+En la ruta /api/languages?total=true debe aparece la lista de idiomas con el total de hablantes estimado,
+    en orden descendente según ese total. Es esta información:
+    [
+        { 'idioma' : 'Chinese', 'hablantes' : '1191843539'},
+        { 'idioma' : 'Hindi', 'hablantes' : '405633070'},
+        { 'idioma' : 'Spanish', 'hablantes' : '355029462'},
+        { 'idioma' : 'English', 'hablantes' : '347077867'},
+        { 'idioma' : 'Arabic', 'hablantes' : '233839239'},
+        etc
+    ]
+
+3) 
+En la ruta /api/languages?lang=nombre_idioma deben aparecer los países en los que se habla el idioma indicado,
+    y el total de hablantes en ese país. Por ejemplo:
+    /api/languages?lang=catalan
+    Debemos obtener:
+    [
+        { 'pais' : 'Spain', 'hablantes' : '6665647'},
+        { 'pais' : 'Andorra', 'hablantes' : '25194'}
+    ] 
+    
+4) 
+En la ruta /api/cities deben aparecer la lista de ciudades, su población, el país y el continente en orden   
+    alfabético por nombre de ciudad
+
+5) 
+En la ruta /api/cities?city=nombre_ciudad deben aparecer los datos de esa ciudad: nombre, poblacion, país, continente
+
+6) 
+En la ruta api/continent debe aparecer la lista de los continentes ordenada alfabéticamente, 
+    con el total de superficie, el total de poblacion y la densidad de población
+
+7) 
+En la ruta api/countries añade este país, según los datos que indico:
+país 'Montenegro',
+código 'MNE',
+capital 'Podgorica',
+region 'Southern Europe',
+superficie 13800,
+población 62000,
+año independencia 2002,
+esperanza de vida 77
+GNP 20000
+
+8)  
+En la ruta /api/cities?city=nombre_ciudad modifica la población de Barcelona (España) a 1775000.
+
+
+9) 
+En la ruta api/countries?country=nombre_país elimina el país 'Yugoslavia'.
+
+
+Cada ejercicio vale 1 punto como máximo.
+Entrega TODOS los ficheros necesarios comprimidos en un fichero zip, 
+según este modelo: UF1846_av_continua_tuNombre.zip
+ 

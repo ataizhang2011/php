@@ -1,0 +1,21 @@
+Hay que crear una aplicación como el modelo.
+
+Parte 1
+A partir de un formulario, se permitirà el acceso de un usuario 
+a sus datos si coinciden el email y la contraseña.
+Se mostrarán en forma de card los datos del usuario 
+según aparecen en el fichero customers.json.
+También deben aparecer enlaces para regresar al formulario inicial
+o poder ir a la parte 2.
+
+En caso contrario la aplicación sigue en la pantalla del formulario
+
+Parte 2
+Inicialmente aparecen todos los clientes.
+En la parte superior habrá un filtro para poderlos seleccionar por empresa.
+También es necesario poder regresar al formulario inicial de la parte 1.
+
+Video demostrativo: https://youtu.be/fsAGsFE9giA
+
+john.bezzos@pear.com
+booksforever

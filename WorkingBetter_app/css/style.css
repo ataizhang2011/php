@@ -1,0 +1,249 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+:root {
+--primary-color: #007bff;
+--primary-color-dark: #014691;
+--secondary-color: #6c757d;
+--main-background-color: #f4f4f4;
+}
+/* -------------------------------------------style of header----------------- */
+header {
+    background-color: var(--primary-color);
+    color: var(--main-background-color);
+    /* text-align: left; */
+}
+h1 {
+    font-family: Arial, Helvetica, sans-serif;
+    padding: 10px;
+}
+#header_main {
+    display: flex;
+    justify-content: space-between;
+    div {
+        display: flex;
+        img {
+            width:60px;
+            height: 60px;
+        }
+    }
+    #info_container {
+        width: 150px;
+        display: flex;
+        justify-content: space-evenly;
+        p {
+            text-align: center;
+            color: #fff;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 14px;
+            padding: 18px;
+        }
+        #img_div {
+            width: 40px;
+            height: 40px;
+            img {
+                width: 100%;
+                border-radius: 50%;
+                overflow: hidden;
+            }
+        }
+        #edit_div {
+            padding: 8px;
+            width: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-evenly;
+            gap: 5px;
+            form {
+                button {
+                    cursor: pointer;
+                    user-select: none;
+                }
+            }
+        }
+    }
+    #edit_div {
+        display: flex;
+        flex-direction: column;
+    }
+}
+/* -------------------------------------------style of footer----------------- */
+footer {
+    background-color: var(--primary-color);
+    color: var(--main-background-color);
+    text-align: center;
+    padding: 10px;
+    p {
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: .8rem;
+    }
+}
+/* -------------------------------------------main of index----------------- */
+.index_main {
+    display: flex;
+    justify-content: space-evenly;
+    background-color: var(--main-background-color);
+}
+#left_container {
+    text-align: center;
+    padding: 50px;
+    margin: 50px auto;
+    border-right: solid 1px var(--primary-color);
+}
+#form_section {
+    /* padding:120px; */
+    form {
+        margin: auto 0;
+        margin-bottom: 20px;
+        width: 280px;
+        height: 280px;
+        background-color: white;
+        border-radius: 15px;
+        padding: 20px;
+        font-family: Arial, Helvetica, sans-serif;
+        h2 {
+            color: var(--primary-color);
+            font-weight: 100;
+            font-size: 1rem;
+        }
+        div:first-of-type {
+            margin-top: 10px;
+        }
+        div {
+            padding: 5px;
+            label {
+                font-size: .8rem;
+            }
+            input {
+                width: 100%;
+                border-radius: 5px;
+            }
+            button {
+                margin-top: 20px; 
+                width: 100%;
+                background-color: #007bff;
+                border-radius: 5px;
+                border: none;
+                color: var(--main-background-color);
+                padding: 5px;
+            }
+            a {
+                text-decoration: none;
+                font-size: .8rem;
+                text-align: center;
+                padding: 8px;
+                margin-bottom: 5px;
+            }
+            p {
+            color:red;
+            }
+        }
+
+    }
+}
+/* -------------------------------------------section of registro----------------- */
+.reg_section {
+    padding:90px;
+    form {
+        margin: auto 0;
+        width: 280px;
+        height: 380px;
+        background-color: white;
+        border-radius: 15px;
+        padding: 20px;
+        font-family: Arial, Helvetica, sans-serif;
+        h2 {
+            color: var(--primary-color);
+            font-weight: 100;
+            font-size: 1rem;
+        }
+        div:first-of-type {
+            margin-top: 10px;
+        }
+        div {
+            padding: 5px;
+            label {
+                font-size: .8rem;
+            }
+            input {
+                width: 100%;
+                border-radius: 5px;
+            }
+            button {
+                margin-top: 20px; 
+                width: 100%;
+                background-color: #007bff;
+                border-radius: 5px;
+                border: none;
+                color: var(--main-background-color);
+                padding: 5px;
+            }
+            a {
+                text-decoration: none;
+                display: block;
+                font-size: .8rem;
+                text-align: center;
+                padding: 8px;
+                margin-bottom: 8px;
+                color:#007bff;
+                text-align: center;
+            }
+        }
+
+    }
+}
+/* -------------------------------------------style of main.php----------------- */
+#bienvenido {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--main-background-color);
+}
+h3 {
+    text-align: center;
+    background-color: lightgrey;
+    width: 100%;
+    padding: 8px;
+}
+#tarea_lista {
+    padding: 100px;
+    background-color: var(--main-background-color); 
+    table {
+        border-collapse: collapse;
+        border: 1px solid var(--primary-color);
+        th {
+            text-align: center;
+            border: 1px solid var(--main-background-color);
+            border-radius: 5px;
+            padding: 15px;
+            background-color: var(--primary-color);
+            color: var(--main-background-color);
+            &:hover {
+                transform: scale(0.98);
+            }
+        }
+        tbody {
+            tr {
+                td {
+                    border: 1px solid var(--primary-color);
+                    padding: 8px;
+                    text-align: left;
+                    &:hover {
+                       transform: scale(0.98);
+                    }
+                }
+            }
+            tr:nth-child(even) {
+                background-color: #D6EEEE;
+            }
+        }
+    }
+}
+.estado {
+    display: flex;
+     placeholder {
+        color: black;
+     }
+}
